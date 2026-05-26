@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>She Can Foundation — Empowering Women & Girls Across India</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --red: #c0392b;
+  --red2: #e74c3c;
+  --gold: #c9933a;
+  --cream: #fdf6ee;
+  --dark: #120606;
+  --dark2: #1e0a0a;
+  --text: #2a1010;
+  --muted: #8a5c5c;
+  --white: #ffffff;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--dark);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── SCROLL PROGRESS ─── */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  z-index: 9999; transform-origin: left center; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--red), var(--gold), var(--red2));
+  box-shadow: 0 0 10px rgba(231,76,60,0.6);
+}
+
+/* ─── CURSOR ─── */
+.cursor {
+  position: fixed; width: 10px; height: 10px;
+  background: white; border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  mix-blend-mode: difference;
+  transition: width .3s, height .3s;
+}
+.cursor-ring {
+  position: fixed; width: 40px; height: 40px;
+  border: 1.5px solid rgba(231,76,60,0.7); border-radius: 50%;
+  pointer-events: none; z-index: 9997;
+  transform: translate(-50%,-50%);
+  transition: width .4s, height .4s, border-color .3s;
+}
+.cursor.big { width: 18px; height: 18px; }
+.cursor-ring.big { width: 65px; height: 65px; border-color: rgba(201,147,58,0.8); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  padding: 1.4rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: background .4s, padding .4s, box-shadow .4s;
+}
+nav.scrolled {
+  background: rgba(18,6,6,0.93); backdrop-filter: blur(24px);
+  padding: 1rem 3rem;
+  border-bottom: 1px solid rgba(192,57,43,0.18);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: white; text-decoration: none; letter-spacing: .02em;
+}
+.nav-logo em { font-style: italic; color: var(--red2); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,.6); text-decoration: none;
+  font-size: .85rem; font-weight: 500; letter-spacing: .05em;
+  transition: color .3s; text-transform: uppercase;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s;
+}
+.nav-links a:hover { color: white; }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  background: var(--red); color: white;
+  padding: .6rem 1.5rem; border-radius: 4px;
+  text-decoration: none; font-weight: 600; font-size: .82rem;
+  letter-spacing: .08em; text-transform: uppercase;
+  position: relative; overflow: hidden; display: inline-block;
+}
+.nav-cta::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--red2); transform: translateX(-101%);
+  transition: transform .3s ease;
+}
+.nav-cta:hover::after { transform: translateX(0); }
+.nav-cta span { position: relative; z-index: 1; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 8rem 3rem 4rem;
+}
+#petalsCanvas {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 1;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 50%, rgba(192,57,43,.22) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 20%, rgba(201,147,58,.12) 0%, transparent 55%),
+    linear-gradient(160deg, #120606 0%, #1e0808 50%, #120606 100%);
+}
+.hero-grain {
+  position: absolute; inset: 0; z-index: 2; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Floating orbs */
+.orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  filter: blur(70px); z-index: 1; will-change: transform;
+}
+.orb-1 {
+  width: 500px; height: 500px; top: -10%; left: -8%;
+  background: radial-gradient(circle, rgba(192,57,43,.35), transparent 70%);
+  animation: orbDrift1 10s ease-in-out infinite;
+}
+.orb-2 {
+  width: 350px; height: 350px; bottom: 5%; right: 5%;
+  background: radial-gradient(circle, rgba(201,147,58,.25), transparent 70%);
+  animation: orbDrift2 13s ease-in-out infinite;
+}
+.orb-3 {
+  width: 220px; height: 220px; top: 55%; left: 38%;
+  background: radial-gradient(circle, rgba(231,76,60,.2), transparent 70%);
+  animation: orbDrift3 9s ease-in-out infinite;
+}
+@keyframes orbDrift1 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(40px,-25px) scale(1.08); }
+  66% { transform: translate(-20px,35px) scale(.96); }
+}
+@keyframes orbDrift2 {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(-50px,25px) scale(1.12); }
+}
+@keyframes orbDrift3 {
+  0%,100% { transform: translate(0,0); }
+  40% { transform: translate(25px,-35px); }
+  70% { transform: translate(-15px,15px); }
+}
+
+/* 3D Geometric rings */
+.hero-geo {
+  position: absolute; right: 6%; top: 50%;
+  transform: translateY(-50%);
+  width: 480px; height: 480px;
+  pointer-events: none; z-index: 2; opacity: .07;
+  will-change: transform;
+}
+.hero-geo svg { animation: geoSpin 50s linear infinite; }
+.hero-geo-inner {
+  position: absolute; inset: 18%;
+}
+.hero-geo-inner svg { animation: geoSpin 30s linear infinite reverse; }
+@keyframes geoSpin { to { transform: rotate(360deg); } }
+
+.hero-content {
+  position: relative; z-index: 3; max-width: 750px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  border: 1px solid rgba(201,147,58,.35);
+  color: var(--gold); padding: .4rem 1rem;
+  border-radius: 2px; font-size: .72rem; font-weight: 600;
+  letter-spacing: .15em; text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+}
+.hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 300; line-height: .95;
+  letter-spacing: -.02em; margin-bottom: 2rem;
+}
+/* Each line wrapper for clip reveal */
+.title-line {
+  display: block; overflow: hidden; padding-bottom: .08em;
+}
+.title-line-inner {
+  display: block;
+  transform: translateY(110%) rotateX(-15deg);
+  transform-origin: top;
+  will-change: transform;
+}
+.hero-title .line2 { font-style: italic; color: var(--red2); }
+.hero-title .line3 { font-weight: 600; }
+
+.hero-sub {
+  font-size: 1.05rem; color: rgba(255,255,255,.55);
+  line-height: 1.8; max-width: 500px; margin-bottom: 3rem;
+  font-weight: 300; opacity: 0; transform: translateY(24px);
+}
+.hero-actions {
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+  opacity: 0; transform: translateY(24px);
+}
+.btn-hero-primary {
+  background: var(--red); color: white;
+  padding: 1rem 2.4rem; border-radius: 4px;
+  text-decoration: none; font-weight: 600; font-size: .9rem;
+  letter-spacing: .05em; position: relative; overflow: hidden;
+  display: inline-block;
+}
+.btn-hero-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--red2); transform: translateX(-101%);
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.btn-hero-primary:hover::before { transform: translateX(0); }
+.btn-hero-primary span { position: relative; z-index: 1; }
+
+.btn-hero-ghost {
+  border: 1px solid rgba(255,255,255,.25); color: white;
+  padding: 1rem 2.4rem; border-radius: 4px;
+  text-decoration: none; font-weight: 400; font-size: .9rem;
+  letter-spacing: .05em; transition: all .3s; display: inline-block;
+}
+.btn-hero-ghost:hover { border-color: white; background: rgba(255,255,255,.05); }
+
+.hero-visual {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 42%; z-index: 3;
+  opacity: 0; will-change: transform;
+  clip-path: inset(0 100% 0 0);
+}
+.hero-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%) contrast(1.1); }
+.hero-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--dark) 0%, transparent 40%, rgba(18,6,6,.3) 100%);
+}
+.hero-img-frame {
+  position: absolute; bottom: 3rem; right: 3rem;
+  border: 1px solid rgba(201,147,58,.4);
+  padding: 1.2rem 1.5rem;
+  backdrop-filter: blur(10px);
+  background: rgba(18,6,6,.5);
+  opacity: 0; transform: translateY(20px);
+}
+.frame-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 700; color: var(--gold); line-height: 1;
+}
+.frame-label { font-size: .72rem; color: rgba(255,255,255,.5); letter-spacing: .1em; text-transform: uppercase; margin-top: .2rem; }
+
+/* Scroll hint */
+.hero-scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 3rem; z-index: 4;
+  display: flex; align-items: center; gap: .8rem;
+  opacity: 0; will-change: opacity;
+}
+.scroll-line {
+  width: 40px; height: 1px; background: rgba(255,255,255,.25);
+  position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gold);
+  animation: scrollSlide 1.8s ease-in-out infinite;
+}
+@keyframes scrollSlide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+.scroll-hint-text { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); }
+
+/* ─── MARQUEE ─── */
+.marquee-wrap {
+  background: var(--red); overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,.1);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  position: relative; z-index: 5;
+}
+.marquee-row { padding: .55rem 0; overflow: hidden; }
+.marquee-track {
+  display: flex; width: max-content;
+  animation: marquee 25s linear infinite;
+}
+.marquee-track-r {
+  display: flex; width: max-content;
+  animation: marqueeR 20s linear infinite;
+}
+.marquee-item {
+  white-space: nowrap; padding: 0 3rem;
+  font-size: .78rem; font-weight: 600; letter-spacing: .15em;
+  text-transform: uppercase; color: rgba(255,255,255,.9);
+  display: flex; align-items: center; gap: 2rem;
+}
+.marquee-item::after { content: '✦'; opacity: .5; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marqueeR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* ─── ABOUT ─── */
+.about {
+  padding: 9rem 3rem;
+  background: var(--cream);
+  position: relative; overflow: hidden;
+}
+.about-bg-text {
+  position: absolute; top: -1rem; right: -1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13rem; font-weight: 700; color: rgba(192,57,43,.05);
+  pointer-events: none; line-height: 1; user-select: none;
+  will-change: transform;
+}
+.about-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+}
+.about-label {
+  font-size: .72rem; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--red);
+  display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.about-label::before { content: ''; width: 0; height: 1px; background: var(--red); transition: width .8s; }
+.about-label.animated::before { width: 30px; }
+.about-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600; color: var(--text); line-height: 1.1;
+  margin-bottom: 1.5rem; letter-spacing: -.01em;
+  overflow: hidden;
+}
+.about-title em { font-style: italic; color: var(--red); }
+.about-title-inner { display: block; will-change: transform; }
+
+.about-body {
+  color: #5a3333; font-size: 1rem; line-height: 1.9;
+  font-weight: 300; margin-bottom: 2rem;
+  opacity: 0; will-change: opacity;
+}
+.about-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem;
+}
+.about-stat {
+  padding: 1.5rem;
+  border: 1px solid rgba(192,57,43,.15);
+  border-radius: 4px; transition: all .3s;
+  background: white;
+  position: relative; overflow: hidden;
+  opacity: 0; transform: translateY(30px) scale(.96);
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.about-stat::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: linear-gradient(90deg, var(--red), var(--gold));
+  transform: scaleX(0); transform-origin: left; transition: transform .4s;
+}
+.about-stat:hover { border-color: var(--red); box-shadow: 0 12px 40px rgba(192,57,43,.12); }
+.about-stat:hover::before { transform: scaleX(1); }
+.about-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem; font-weight: 700; color: var(--red); line-height: 1;
+}
+.about-stat-label { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+
+.about-img-wrap { position: relative; perspective: 800px; }
+.about-img-inner {
+  position: relative; will-change: transform;
+  transform-style: preserve-3d;
+}
+.about-img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  border-radius: 2px; display: block; filter: grayscale(10%);
+  opacity: 0;
+}
+.about-img-deco {
+  position: absolute; bottom: -2rem; left: -2rem;
+  width: 60%; aspect-ratio: 1;
+  border: 2px solid var(--gold); border-radius: 2px; z-index: -1;
+  opacity: 0; will-change: transform;
+}
+.about-img-tag {
+  position: absolute; top: 2rem; right: -1.5rem;
+  background: var(--red); color: white;
+  padding: 1rem 1.2rem; writing-mode: vertical-lr;
+  font-size: .72rem; font-weight: 600; letter-spacing: .15em;
+  text-transform: uppercase;
+  opacity: 0; transform: translateX(20px);
+}
+
+/* ─── MISSION STRIP ─── */
+.mission-strip {
+  background: var(--dark2); padding: 7rem 3rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.mission-strip-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(192,57,43,.15) 0%, transparent 70%);
+  will-change: transform;
+}
+/* Animated line accents */
+.mission-line {
+  position: absolute; background: rgba(201,147,58,.15);
+  pointer-events: none;
+}
+.mission-line-h { left: 0; right: 0; height: 1px; top: 50%; }
+.mission-line-v { top: 0; bottom: 0; width: 1px; left: 50%; }
+
+.mission-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 3.4rem);
+  font-weight: 300; font-style: italic;
+  color: rgba(255,255,255,.9); line-height: 1.4;
+  max-width: 820px; margin: 0 auto 1.5rem;
+  position: relative; z-index: 1;
+  overflow: hidden;
+}
+.mission-quote-inner { display: block; will-change: transform; }
+.mission-quote::before {
+  content: '"';
+  position: absolute; top: -1.5rem; left: -2rem;
+  font-size: 10rem; color: rgba(192,57,43,.12);
+  font-family: 'Cormorant Garamond', serif; line-height: 1;
+  pointer-events: none;
+}
+.mission-attr {
+  font-size: .8rem; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--gold);
+  position: relative; z-index: 1;
+  opacity: 0;
+}
+
+/* ─── IMPACT ─── */
+.impact {
+  padding: 9rem 3rem;
+  background: var(--dark);
+}
+.impact-inner { max-width: 1100px; margin: 0 auto; }
+.section-head { margin-bottom: 4rem; }
+.section-label {
+  font-size: .72rem; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--red);
+  display: flex; align-items: center; gap: .75rem; margin-bottom: 1.2rem;
+  overflow: hidden;
+}
+.section-label::before { content: ''; width: 30px; height: 1px; background: var(--red); }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 600; line-height: 1.1; letter-spacing: -.01em;
+  overflow: hidden;
+}
+.section-title-inner { display: block; will-change: transform; }
+
+.impact-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(255,255,255,.06);
+  perspective: 1200px;
+}
+.impact-cell {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid rgba(255,255,255,.06);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  position: relative; overflow: hidden;
+  transition: background .3s;
+  will-change: transform;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: rotateX(-25deg) translateY(30px);
+  transform-origin: top center;
+}
+.impact-cell::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--red2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s ease;
+}
+.impact-cell:hover { background: rgba(192,57,43,.06); }
+.impact-cell:hover::before { transform: scaleX(1); }
+.impact-icon {
+  width: 56px; height: 56px;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(192,57,43,.08);
+  border: 1px solid rgba(192,57,43,.2);
+  border-radius: 12px;
+  transition: background .3s, border-color .3s;
+}
+.impact-cell:hover .impact-icon {
+  background: rgba(192,57,43,.15);
+  border-color: rgba(192,57,43,.4);
+}
+.impact-icon svg { display: block; }
+.impact-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 700; color: var(--red2);
+  line-height: 1; margin-bottom: .5rem;
+}
+.impact-label { font-size: .85rem; color: rgba(255,255,255,.5); font-weight: 300; }
+
+/* ─── CRISIS STRIP (after impact grid) ─── */
+.crisis-strip {
+  background: var(--red); padding: 4rem 3rem;
+  position: relative; overflow: hidden;
+}
+.crisis-strip::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,.04) 10px, rgba(0,0,0,.04) 20px);
+}
+.crisis-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; position: relative; z-index: 1;
+}
+.crisis-item {
+  padding: 1.5rem 2.5rem;
+  border-right: 1px solid rgba(255,255,255,.2);
+  text-align: center;
+}
+.crisis-item:last-child { border-right: none; }
+.crisis-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 700; color: white; line-height: 1;
+  margin-bottom: .4rem;
+}
+.crisis-label {
+  font-size: .82rem; color: rgba(255,255,255,.75);
+  font-weight: 300; line-height: 1.5;
+}
+
+/* ─── HOW WE WORK ─── */
+.how-section {
+  padding: 9rem 3rem; background: var(--cream);
+  position: relative; overflow: hidden;
+}
+.how-inner { max-width: 1100px; margin: 0 auto; }
+.how-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin-top: 4rem; position: relative;
+}
+.how-steps::before {
+  content: '';
+  position: absolute; top: 2.5rem; left: 12.5%; right: 12.5%;
+  height: 1px; background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+  opacity: .25;
+}
+.how-step {
+  padding: 0 1.5rem; text-align: center;
+  opacity: 0; transform: translateY(30px);
+}
+.how-step-num {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--red); color: white;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem; position: relative; z-index: 1;
+  box-shadow: 0 0 0 6px var(--cream), 0 0 0 7px rgba(192,57,43,.2);
+}
+.how-step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600; color: var(--text);
+  margin-bottom: .75rem; line-height: 1.2;
+}
+.how-step-desc {
+  font-size: .85rem; color: var(--muted); line-height: 1.7; font-weight: 300;
+}
+
+/* ─── TRUTH SECTION ─── */
+.truth-section {
+  padding: 9rem 3rem; background: var(--dark2);
+  position: relative; overflow: hidden;
+}
+.truth-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(192,57,43,.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+.truth-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: center;
+}
+.truth-label {
+  font-size: .72rem; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--red);
+  display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem;
+}
+.truth-label::before { content: ''; width: 30px; height: 1px; background: var(--red); }
+.truth-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 600; color: white; line-height: 1.1;
+  margin-bottom: 1.5rem; letter-spacing: -.01em;
+}
+.truth-title em { font-style: italic; color: var(--red2); }
+.truth-body {
+  font-size: .95rem; color: rgba(255,255,255,.5);
+  line-height: 1.9; font-weight: 300; margin-bottom: 2.5rem;
+}
+.truth-facts { display: flex; flex-direction: column; gap: 1rem; }
+.truth-fact {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  border: 1px solid rgba(192,57,43,.15);
+  border-radius: 4px; background: rgba(192,57,43,.04);
+  opacity: 0; transform: translateX(-20px);
+}
+.truth-fact-icon {
+  width: 32px; height: 32px; flex-shrink: 0;
+  background: var(--red); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.truth-fact-text { font-size: .88rem; color: rgba(255,255,255,.65); line-height: 1.6; }
+.truth-fact-text strong { color: white; }
+.truth-visual {
+  position: relative;
+  opacity: 0; transform: translateX(30px);
+}
+.truth-big-stat {
+  text-align: center; padding: 4rem 3rem;
+  border: 1px solid rgba(192,57,43,.2);
+  border-radius: 8px; background: rgba(192,57,43,.06);
+  position: relative; overflow: hidden;
+}
+.truth-big-stat::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--red2), var(--gold));
+}
+.truth-big-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 6rem; font-weight: 700; color: var(--red2);
+  line-height: 1; margin-bottom: .5rem;
+}
+.truth-big-label {
+  font-size: 1rem; color: rgba(255,255,255,.6); font-weight: 300; line-height: 1.6;
+}
+.truth-sub-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;
+}
+.truth-sub-stat {
+  padding: 1.2rem; text-align: center;
+  border: 1px solid rgba(255,255,255,.06); border-radius: 4px;
+}
+.truth-sub-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1;
+}
+.truth-sub-label { font-size: .75rem; color: rgba(255,255,255,.4); margin-top: .3rem; }
+
+/* ─── DONATE ─── */
+.donate-section {
+  padding: 9rem 3rem;
+  background: var(--cream);
+  position: relative; overflow: hidden;
+}
+.donate-inner { max-width: 1100px; margin: 0 auto; }
+.donate-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  margin-top: 3rem;
+  perspective: 1200px;
+}
+.donate-card {
+  border: 1px solid rgba(192,57,43,.15);
+  background: white; padding: 2.5rem 1.8rem;
+  border-radius: 4px; cursor: pointer;
+  position: relative; overflow: hidden;
+  will-change: transform;
+  transform-style: preserve-3d;
+  opacity: 0; transform: translateY(50px);
+  transition: box-shadow .35s, border-color .35s;
+}
+.donate-card:hover { border-color: var(--red); box-shadow: 0 24px 60px rgba(192,57,43,.15); }
+.donate-card.featured {
+  background: var(--dark); border-color: var(--red);
+  color: white;
+  box-shadow: 0 0 40px rgba(192,57,43,.2);
+}
+/* Glowing pulse for featured */
+.donate-card.featured::after {
+  content: '';
+  position: absolute; inset: -1px;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid var(--red);
+  animation: featuredPulse 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes featuredPulse {
+  0%,100% { opacity: .4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+.donate-badge {
+  position: absolute; top: -1px; right: 1.5rem;
+  background: var(--gold); color: white;
+  padding: .3rem .8rem;
+  font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+}
+.donate-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 700; color: var(--red);
+  line-height: 1; margin-bottom: .25rem;
+}
+.donate-card.featured .donate-amount { color: var(--red2); }
+.donate-period { font-size: .75rem; color: var(--muted); margin-bottom: 1.2rem; }
+.donate-card.featured .donate-period { color: rgba(255,255,255,.4); }
+.donate-impact { font-size: .9rem; line-height: 1.6; color: var(--text); font-weight: 300; }
+.donate-card.featured .donate-impact { color: rgba(255,255,255,.65); }
+.donate-btn {
+  display: block; width: 100%; margin-top: 1.8rem;
+  background: var(--red); color: white; border: none;
+  padding: .85rem; font-weight: 600; font-size: .82rem;
+  letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; border-radius: 2px;
+  position: relative; overflow: hidden;
+  transition: background .3s;
+  font-family: 'Outfit', sans-serif;
+}
+.donate-btn::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--red2); transform: translateX(-101%);
+  transition: transform .3s;
+}
+.donate-btn:hover::after { transform: translateX(0); }
+.donate-btn span { position: relative; z-index: 1; }
+.donate-card.featured .donate-btn { background: rgba(192,57,43,.4); border: 1px solid rgba(231,76,60,.5); }
+
+/* Ripple */
+.ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  transform: scale(0); animation: rippleAnim .6s ease-out;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ─── STORIES ─── */
+.stories {
+  padding: 9rem 3rem;
+  background: var(--dark);
+  position: relative; overflow: hidden;
+}
+.stories::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 100%, rgba(192,57,43,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.stories-inner { max-width: 1100px; margin: 0 auto; }
+.stories-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  margin-top: 3rem;
+  perspective: 1000px;
+}
+.story-card {
+  border: 1px solid rgba(255,255,255,.07);
+  padding: 2.5rem 2rem;
+  border-radius: 2px;
+  position: relative; overflow: hidden;
+  will-change: transform;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transition: border-color .3s, background .3s;
+  background: rgba(255,255,255,.02);
+}
+.story-card::before {
+  content: '"';
+  position: absolute; top: -.5rem; left: 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; color: rgba(192,57,43,.12); line-height: 1;
+  pointer-events: none;
+}
+.story-card:hover { border-color: rgba(192,57,43,.3); background: rgba(192,57,43,.04); }
+.story-from {
+  font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.story-text {
+  font-size: .95rem; line-height: 1.75; color: rgba(255,255,255,.6);
+  font-style: italic; font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+}
+.story-rises {
+  margin-top: 1.5rem; background: none;
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.5); padding: .5rem 1rem;
+  border-radius: 20px; font-size: .8rem; cursor: pointer;
+  transition: all .3s; font-family: 'Outfit', sans-serif;
+  display: flex; align-items: center; gap: .5rem;
+}
+.story-rises:hover { border-color: rgba(192,57,43,.5); color: white; background: rgba(192,57,43,.1); }
+.story-rises.active { border-color: var(--red2); color: var(--red2); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #0a0202;
+  padding: 5rem 3rem 0;
+  border-top: 1px solid rgba(192,57,43,.15);
+}
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem;
+  padding-bottom: 4rem;
+}
+.footer-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem;
+}
+.footer-brand-name em { font-style: italic; color: var(--red2); }
+.footer-brand-desc { font-size: .85rem; color: rgba(255,255,255,.4); line-height: 1.7; max-width: 280px; margin-bottom: 1.5rem; }
+.footer-social { display: flex; gap: .8rem; }
+.footer-social a {
+  width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.15);
+  border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 600; letter-spacing: .05em;
+  color: rgba(255,255,255,.5); text-decoration: none;
+  transition: all .3s;
+}
+.footer-social a:hover { border-color: var(--red); color: white; background: rgba(192,57,43,.15); }
+.footer-col-title { font-size: .72rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+.footer-links a { font-size: .85rem; color: rgba(255,255,255,.4); text-decoration: none; transition: color .3s; }
+.footer-links a:hover { color: white; }
+.footer-bottom {
+  max-width: 1100px; margin: 0 auto;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255,255,255,.05);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy, .footer-reg { font-size: .75rem; color: rgba(255,255,255,.25); }
+
+/* WhatsApp */
+.wa-btn {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 90;
+  width: 54px; height: 54px;
+  background: #25D366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,.4);
+  transition: transform .3s, box-shadow .3s;
+  will-change: transform;
+}
+.wa-btn:hover { transform: scale(1.12) translateY(-3px); box-shadow: 0 8px 30px rgba(37,211,102,.5); }
+
+/* Theme toggle */
+.theme-toggle {
+  position: fixed; top: 50%; right: 1.5rem; z-index: 90;
+  transform: translateY(-50%);
+}
+.theme-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(18,6,6,.7); border: 1px solid rgba(255,255,255,.15);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; transition: all .3s;
+  color: rgba(255,255,255,.5);
+  backdrop-filter: blur(10px);
+}
+.theme-btn:hover { background: var(--red); color: white; border-color: var(--red); }
+
+/* ─── LIGHT MODE ─── */
+body.light { --dark: #fdf6ee; --dark2: #f5ede0; background: var(--dark); }
+body.light nav.scrolled { background: rgba(253,246,238,.95); }
+body.light .nav-links a { color: rgba(42,16,16,.6); }
+body.light .nav-links a:hover { color: var(--text); }
+body.light .nav-logo { color: var(--text); }
+body.light .hero-title { color: var(--text); }
+body.light .hero-sub { color: rgba(42,16,16,.55); }
+body.light .hero-bg { background: radial-gradient(ellipse 80% 60% at 15% 50%, rgba(192,57,43,.1) 0%, transparent 60%), linear-gradient(160deg, #fdf6ee, #f5ede0); }
+body.light .impact { background: #f5ede0; }
+body.light .impact-label { color: rgba(42,16,16,.5); }
+body.light .impact-cell { border-color: rgba(42,16,16,.08); }
+body.light .stories { background: #fdf0e6; }
+body.light .story-text { color: rgba(42,16,16,.6); }
+body.light .story-card { border-color: rgba(42,16,16,.1); background: rgba(42,16,16,.02); }
+body.light footer { background: var(--text); }
+body.light .mission-strip { background: var(--text); }
+body.light .marquee-wrap { background: var(--text); }
+
+/* ─── MOBILE ─── */
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  nav.scrolled { padding: .9rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .hero-visual {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.35;
+    clip-path: none;
+  }
+  .hero-visual .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .hero-visual .hero-img-overlay {
+    background: linear-gradient(to bottom, rgba(18,6,6,0.45) 0%, rgba(18,6,6,0.65) 60%, rgba(18,6,6,0.9) 100%);
+  }
+  .hero-img-frame { display: none; }
+  .hero-content { position: relative; z-index: 5; }
+  .hero-geo { display: none; }
+  .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .donate-grid { grid-template-columns: 1fr 1fr; }
+  .stories-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about, .impact, .donate-section, .stories { padding: 5rem 1.5rem; }
+  .theme-toggle { display: none; }
+}
+@media (max-width: 480px) {
+  .donate-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- THEME TOGGLE -->
+<div class="theme-toggle">
+  <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀</button>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#"><em>She</em>Can Foundation</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#donate">Donate</a></li>
+    <li><a href="#stories">Stories</a></li>
+  </ul>
+  <a class="nav-cta" href="#donate"><span>Donate Now</span></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="petalsCanvas"></canvas>
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+
+  <!-- Floating orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- 3D Geometric rings -->
+  <div class="hero-geo">
+    <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="240" stroke="rgba(201,147,58,0.8)" stroke-width="0.5"/>
+      <circle cx="250" cy="250" r="200" stroke="rgba(192,57,43,0.6)" stroke-width="0.5"/>
+      <circle cx="250" cy="250" r="160" stroke="rgba(201,147,58,0.4)" stroke-width="0.5"/>
+      <polygon points="250,10 481,375 19,375" stroke="rgba(192,57,43,0.5)" stroke-width="0.5" fill="none"/>
+      <polygon points="250,490 19,125 481,125" stroke="rgba(201,147,58,0.4)" stroke-width="0.5" fill="none"/>
+      <circle cx="250" cy="250" r="120" stroke="rgba(231,76,60,0.3)" stroke-width="0.5" stroke-dasharray="4 8"/>
+      <circle cx="250" cy="250" r="80" stroke="rgba(201,147,58,0.5)" stroke-width="0.5" stroke-dasharray="2 6"/>
+      <line x1="10" y1="250" x2="490" y2="250" stroke="rgba(192,57,43,0.2)" stroke-width="0.5"/>
+      <line x1="250" y1="10" x2="250" y2="490" stroke="rgba(192,57,43,0.2)" stroke-width="0.5"/>
+    </svg>
+    <div class="hero-geo-inner">
+      <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="150" r="140" stroke="rgba(201,147,58,0.6)" stroke-width="0.5" stroke-dasharray="3 7"/>
+        <polygon points="150,5 290,222.5 10,222.5" stroke="rgba(192,57,43,0.5)" stroke-width="0.5" fill="none"/>
+        <polygon points="150,295 10,77.5 290,77.5" stroke="rgba(201,147,58,0.4)" stroke-width="0.5" fill="none"/>
+        <circle cx="150" cy="150" r="70" stroke="rgba(231,76,60,0.5)" stroke-width="0.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="heroEyebrow">Registered NGO · Indian Society Act, 1860</div>
+    <h1 class="hero-title" id="heroTitle">
+      <span class="title-line"><span class="title-line-inner">Every Girl</span></span>
+      <span class="title-line line2"><span class="title-line-inner">Deserves</span></span>
+      <span class="title-line line3"><span class="title-line-inner">Dignity.</span></span>
+    </h1>
+    <p class="hero-sub" id="heroSub">Empowering underprivileged women and girls across India through sanitary hygiene, education, and unwavering dignity.</p>
+    <div class="hero-actions" id="heroActions">
+      <a href="#donate" class="btn-hero-primary magnetic"><span>💝 Sponsor A Girl</span></a>
+      <a href="#about" class="btn-hero-ghost magnetic">Our Story →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual" id="heroVisual">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=85" alt="Girls empowered by She Can Foundation">
+    <div class="hero-img-overlay"></div>
+    <div class="hero-img-frame" id="heroFrame">
+      <div class="frame-num">1,20,000+</div>
+      <div class="frame-label">Girls Helped Across India</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint" id="heroScrollHint">
+    <div class="scroll-line"></div>
+    <span class="scroll-hint-text">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-row">
+    <div class="marquee-track">
+      <div class="marquee-item">Sanitary Hygiene</div><div class="marquee-item">Dignity Kits</div>
+      <div class="marquee-item">Awareness Workshops</div><div class="marquee-item">Female Empowerment</div>
+      <div class="marquee-item">Period Poverty</div><div class="marquee-item">Girls Education</div>
+      <div class="marquee-item">She Can Foundation</div>
+      <div class="marquee-item">Sanitary Hygiene</div><div class="marquee-item">Dignity Kits</div>
+      <div class="marquee-item">Awareness Workshops</div><div class="marquee-item">Female Empowerment</div>
+      <div class="marquee-item">Period Poverty</div><div class="marquee-item">Girls Education</div>
+      <div class="marquee-item">She Can Foundation</div>
+    </div>
+  </div>
+  <div class="marquee-row">
+    <div class="marquee-track-r">
+      <div class="marquee-item">Break the Stigma</div><div class="marquee-item">Rise Together</div>
+      <div class="marquee-item">Every Girl Matters</div><div class="marquee-item">Change Starts Here</div>
+      <div class="marquee-item">She Can · She Will</div><div class="marquee-item">1,20,000 Smiles</div>
+      <div class="marquee-item">15 States · One Mission</div>
+      <div class="marquee-item">Break the Stigma</div><div class="marquee-item">Rise Together</div>
+      <div class="marquee-item">Every Girl Matters</div><div class="marquee-item">Change Starts Here</div>
+      <div class="marquee-item">She Can · She Will</div><div class="marquee-item">1,20,000 Smiles</div>
+      <div class="marquee-item">15 States · One Mission</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-bg-text" id="aboutBgText">ABOUT</div>
+  <div class="about-inner">
+    <div id="aboutText">
+      <div class="about-label" id="aboutLabel">Our Story</div>
+      <h2 class="about-title">
+        <span class="about-title-inner" id="aboutTitle">We Believe Every Girl Deserves to <em>Rise</em></span>
+      </h2>
+      <p class="about-body" id="aboutBody">She Can Foundation is a registered NGO under the Indian Society Act, 1860 — dedicated to empowering underprivileged women and girls across India through free sanitary pads, dignity kits, and powerful awareness workshops.<br><br>Because when a girl misses school due to her period, the world loses a future doctor, teacher, or changemaker. We refuse to let that happen.</p>
+      <div class="about-stats">
+        <div class="about-stat" id="stat0"><div class="about-stat-num" data-target="120000">0</div><div class="about-stat-label">Girls Helped</div></div>
+        <div class="about-stat" id="stat1"><div class="about-stat-num" data-target="15">0</div><div class="about-stat-label">States Covered</div></div>
+        <div class="about-stat" id="stat2"><div class="about-stat-num" data-target="500">0</div><div class="about-stat-label">Workshops Conducted</div></div>
+        <div class="about-stat" id="stat3"><div class="about-stat-num" data-target="3000">0</div><div class="about-stat-label">Dignity Kits Distributed</div></div>
+      </div>
+    </div>
+    <div class="about-img-wrap">
+      <div class="about-img-inner" id="aboutImgInner">
+        <img class="about-img" id="aboutImg" src="https://images.unsplash.com/photo-1524069290683-0457abfe42c3?w=700&q=85" alt="She Can Foundation work">
+        <div class="about-img-deco" id="aboutImgDeco"></div>
+        <div class="about-img-tag" id="aboutImgTag">Since 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION STRIP -->
+<div class="mission-strip" id="missionStrip">
+  <div class="mission-strip-bg"></div>
+  <div class="mission-line mission-line-h"></div>
+  <div class="mission-line mission-line-v"></div>
+  <p class="mission-quote">
+    <span class="mission-quote-inner" id="missionQuote">"For every 1 girl we reach, 5 more are still waiting. Right now — she waits for you."</span>
+  </p>
+  <div class="mission-attr" id="missionAttr">— She Can Foundation</div>
+</div>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="impact-inner">
+    <div class="section-head">
+      <div class="section-label">Our Impact</div>
+      <h2 class="section-title"><span class="section-title-inner" id="impactTitle">Numbers That<br>Tell Her Story</span></h2>
+    </div>
+    <div class="impact-grid" id="impactGrid">
+      <div class="impact-cell">
+        <div class="impact-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="7" r="4" stroke="#c0392b" stroke-width="1.8" fill="none"/>
+            <path d="M4 21c0-4 3.582-7 8-7s8 3 8 7" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M17 11c1.5.5 3 1.8 3 4" stroke="#c9933a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M7 11c-1.5.5-3 1.8-3 4" stroke="#c9933a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="impact-num" data-target="120000">0</div>
+        <div class="impact-label">Girls across India helped with free sanitary pads</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#c0392b" stroke-width="1.8" fill="none"/>
+            <circle cx="12" cy="9" r="2.5" stroke="#c9933a" stroke-width="1.5" fill="none"/>
+            <path d="M2 9h3M19 9h3M12 2V0M12 22v-2" stroke="#c9933a" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="impact-num" data-target="15">0</div>
+        <div class="impact-label">Indian states where our work has made a difference</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 9L12 3 2 9l10 6 10-6z" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+            <path d="M6 11.5V17c0 2 2.686 3.5 6 3.5s6-1.5 6-3.5v-5.5" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M22 9v5" stroke="#c9933a" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="22" cy="15" r="1" fill="#c9933a"/>
+          </svg>
+        </div>
+        <div class="impact-num" data-target="500">0</div>
+        <div class="impact-label">Menstrual hygiene awareness workshops conducted</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="8" width="18" height="13" rx="1.5" stroke="#c0392b" stroke-width="1.8" fill="none"/>
+            <path d="M8 8V6a4 4 0 0 1 8 0v2" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M9 13.5c0-1.657 1.343-2.5 3-2.5s3 .843 3 2.5" stroke="#c9933a" stroke-width="1.4" fill="none"/>
+            <circle cx="12" cy="11.5" r="1.2" fill="#c9933a"/>
+          </svg>
+        </div>
+        <div class="impact-num" data-target="3000">0</div>
+        <div class="impact-label">Dignity kits distributed to underprivileged girls</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 21h18" stroke="#c9933a" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M5 21V9l7-6 7 6v12" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+            <rect x="9" y="14" width="2.5" height="7" rx="0.5" fill="#c9933a" opacity="0.7"/>
+            <rect x="12.5" y="14" width="2.5" height="7" rx="0.5" fill="#c9933a" opacity="0.7"/>
+            <path d="M9 11h6" stroke="#c9933a" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="impact-num" data-target="200">0</div>
+        <div class="impact-label">Schools reached through our outreach programs</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#c0392b" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <path d="M12 8v4M10 10h4" stroke="#c9933a" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="impact-num" data-target="5000">0</div>
+        <div class="impact-label">Monthly donors who believe every girl matters</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="donate-section" id="donate">
+  <div class="donate-inner">
+    <div class="section-head">
+      <div class="section-label" style="color:var(--red)">Make It Personal</div>
+      <h2 class="section-title" style="color:var(--text)"><span class="section-title-inner" id="donateTitle">One Small Gift =<br>A Lifetime of Dignity</span></h2>
+    </div>
+    <div class="donate-grid" id="donateGrid">
+      <div class="donate-card" id="dcard0">
+        <div class="donate-amount">₹300</div>
+        <div class="donate-period">/month</div>
+        <p class="donate-impact">Provides sanitary pads for <strong>3 girls</strong> for an entire month</p>
+        <button class="donate-btn" onclick="createRipple(event, this)"><span>Donate Now</span></button>
+      </div>
+      <div class="donate-card featured" id="dcard1">
+        <div class="donate-badge">Most Popular</div>
+        <div class="donate-amount">₹500</div>
+        <div class="donate-period">/month</div>
+        <p class="donate-impact">Sponsors <strong>5 girls</strong> with pads + 1 dignity awareness kit</p>
+        <button class="donate-btn" onclick="createRipple(event, this)"><span>Donate Now</span></button>
+      </div>
+      <div class="donate-card" id="dcard2">
+        <div class="donate-amount">₹1,500</div>
+        <div class="donate-period">/month</div>
+        <p class="donate-impact">Keeps <strong>15 girls in school</strong> safe and dignified for 3 months</p>
+        <button class="donate-btn" onclick="createRipple(event, this)"><span>Donate Now</span></button>
+      </div>
+      <div class="donate-card" id="dcard3">
+        <div class="donate-amount">₹5,000</div>
+        <div class="donate-period">/month</div>
+        <p class="donate-impact">Sponsors an <strong>entire classroom</strong> — 25 girls with complete dignity</p>
+        <button class="donate-btn" onclick="createRipple(event, this)"><span>Donate Now</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories" id="stories">
+  <div class="stories-inner">
+    <div class="section-head">
+      <div class="section-label">She Rises Wall</div>
+      <h2 class="section-title"><span class="section-title-inner" id="storiesTitle">Real Stories.<br>Real Courage.</span></h2>
+    </div>
+    <div class="stories-grid" id="storiesGrid">
+      <div class="story-card" id="scard0">
+        <div class="story-from">Anonymous · Rajasthan</div>
+        <p class="story-text">"I missed school every month because we couldn't afford pads. She Can Foundation changed that. Today I am studying to become a teacher."</p>
+        <button class="story-rises" onclick="toggleRises(this)">🌸 She Rises <span>247</span></button>
+      </div>
+      <div class="story-card" id="scard1">
+        <div class="story-from">Anonymous · Bihar</div>
+        <p class="story-text">"My family said girls don't need education. With the support I received, I completed my 10th board and now I coach other girls in my village."</p>
+        <button class="story-rises" onclick="toggleRises(this)">🌸 She Rises <span>189</span></button>
+      </div>
+      <div class="story-card" id="scard2">
+        <div class="story-from">Anonymous · Uttar Pradesh</div>
+        <p class="story-text">"After the dignity kit, I haven't missed a single day of school. I want every girl to feel what I felt — that she matters."</p>
+        <button class="story-rises" onclick="toggleRises(this)">🌸 She Rises <span>312</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name"><em>She</em>Can Foundation</div>
+      <p class="footer-brand-desc">Registered NGO under the Indian Society Act, 1860. Dedicated to empowering underprivileged women and girls across India with dignity and opportunity.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/_shecanfoundation_" target="_blank">IG</a>
+        <a href="https://www.linkedin.com/company/she-can-foundation-india" target="_blank">LI</a>
+        <a href="https://wa.me/918283841830" target="_blank">WA</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#impact">Our Impact</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#stories">Stories</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="mailto:president@shecanfoundation.org">president@shecanfoundation.org</a></li>
+        <li><a href="tel:+918283841830">+91 82838 41830</a></li>
+        <li><a href="https://shecanfoundation.org" target="_blank">shecanfoundation.org</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 She Can Foundation. All rights reserved.</div>
+    <div class="footer-reg">Registered under Indian Society Act, 1860</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="wa-btn" href="https://wa.me/918283841830" target="_blank">💬</a>
+
+<script>
+/* ═══════════════════════════════════
+   GSAP SETUP
+═══════════════════════════════════ */
+gsap.registerPlugin(ScrollTrigger);
+
+/* ═══════════════════════════════════
+   SCROLL PROGRESS BAR
+═══════════════════════════════════ */
+gsap.to("#scrollProgress", {
+  scaleX: 1,
+  ease: "none",
+  scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: true }
+});
+
+/* ═══════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════ */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mX = 0, mY = 0, rX = 0, rY = 0;
+
+document.addEventListener('mousemove', e => {
+  mX = e.clientX; mY = e.clientY;
+  gsap.to(cursor, { x: mX, y: mY, duration: 0.08, ease: "none" });
+});
+
+(function animRing() {
+  rX += (mX - rX) * 0.1;
+  rY += (mY - rY) * 0.1;
+  ring.style.left = rX + 'px';
+  ring.style.top = rY + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a, button, .donate-card, .story-card, .about-stat').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('big'); ring.classList.add('big'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('big'); ring.classList.remove('big'); });
+});
+
+/* ═══════════════════════════════════
+   NAVBAR SCROLL
+═══════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* ═══════════════════════════════════
+   HERO ENTRANCE
+═══════════════════════════════════ */
+const heroTL = gsap.timeline({ delay: 0.2 });
+
+// Eyebrow
+heroTL.to("#heroEyebrow", { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+
+// Title lines – 3D unfold from top
+heroTL.to(".title-line-inner", {
+  y: "0%",
+  rotateX: 0,
+  duration: 1,
+  stagger: 0.15,
+  ease: "expo.out"
+}, 0.3);
+
+heroTL.to("#heroSub", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.8);
+heroTL.to("#heroActions", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 1.0);
+
+// Hero visual – clip-path wipe in (desktop only)
+if (window.innerWidth > 900) {
+  heroTL.to("#heroVisual", {
+    opacity: 1,
+    clipPath: "inset(0 0% 0 0)",
+    duration: 1.2,
+    ease: "expo.inOut"
+  }, 0.5);
+} else {
+  // On mobile, show as full background immediately
+  gsap.set("#heroVisual", { opacity: 0.35, clipPath: "none" });
+}
+
+// Frame badge
+heroTL.to("#heroFrame", { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" }, 1.4);
+
+// Scroll hint
+heroTL.to("#heroScrollHint", { opacity: 1, duration: 0.8, ease: "power2.out" }, 1.6);
+
+// Geometric rings fade in
+heroTL.to(".hero-geo", { opacity: 0.07, duration: 1.5, ease: "power2.out" }, 0.8);
+
+// Orbs fade in
+heroTL.to(".orb", { opacity: 1, duration: 2, stagger: 0.3, ease: "power2.out" }, 0.5);
+
+/* ═══════════════════════════════════
+   HERO PARALLAX ON SCROLL
+═══════════════════════════════════ */
+gsap.to("#heroVisual", {
+  yPercent: -25,
+  ease: "none",
+  scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+});
+
+gsap.to(".hero-geo", {
+  yPercent: -15,
+  rotateZ: 20,
+  ease: "none",
+  scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.5 }
+});
+
+gsap.to(".orb-1", {
+  yPercent: -30,
+  ease: "none",
+  scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 2 }
+});
+gsap.to(".orb-2", {
+  yPercent: -20,
+  ease: "none",
+  scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+});
+
+// Hero content subtle push-back
+gsap.to(".hero-content", {
+  yPercent: 20,
+  ease: "none",
+  scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+});
+
+/* ═══════════════════════════════════
+   MOUSE PARALLAX ON HERO
+═══════════════════════════════════ */
+document.querySelector('.hero').addEventListener('mousemove', e => {
+  const w = window.innerWidth, h = window.innerHeight;
+  const xRatio = (e.clientX / w - 0.5) * 2;
+  const yRatio = (e.clientY / h - 0.5) * 2;
+  gsap.to(".hero-geo", { x: xRatio * -25, y: yRatio * -15, duration: 1.5, ease: "power2.out" });
+  gsap.to(".orb-1", { x: xRatio * 20, y: yRatio * 15, duration: 2, ease: "power2.out" });
+  gsap.to(".orb-3", { x: xRatio * -30, y: yRatio * -20, duration: 2.5, ease: "power2.out" });
+  gsap.to("#heroVisual", { x: xRatio * -8, duration: 1.5, ease: "power2.out" });
+});
+
+/* ═══════════════════════════════════
+   ABOUT SECTION
+═══════════════════════════════════ */
+
+// Background text parallax
+gsap.to("#aboutBgText", {
+  yPercent: -40,
+  ease: "none",
+  scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: 1 }
+});
+
+// Label line
+ScrollTrigger.create({
+  trigger: "#aboutLabel",
+  start: "top 80%",
+  onEnter: () => document.getElementById('aboutLabel').classList.add('animated')
+});
+
+// Title wipe up
+gsap.from("#aboutTitle", {
+  y: "120%",
+  duration: 1,
+  ease: "expo.out",
+  scrollTrigger: { trigger: ".about-title", start: "top 85%" }
+});
+
+// Body fade in
+gsap.to("#aboutBody", {
+  opacity: 1,
+  duration: 1,
+  ease: "power2.out",
+  scrollTrigger: { trigger: "#aboutBody", start: "top 80%" }
+});
+
+// Stats 3D flip in
+gsap.to(".about-stat", {
+  opacity: 1,
+  y: 0,
+  scale: 1,
+  rotateY: 0,
+  duration: 0.7,
+  stagger: 0.12,
+  ease: "back.out(1.3)",
+  scrollTrigger: { trigger: ".about-stats", start: "top 80%" }
+});
+
+// Image parallax + reveal
+gsap.to("#aboutImg", {
+  opacity: 1,
+  duration: 1.2,
+  ease: "power2.out",
+  scrollTrigger: { trigger: "#aboutImg", start: "top 80%" }
+});
+
+gsap.to("#aboutImgInner", {
+  yPercent: -8,
+  ease: "none",
+  scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: 1 }
+});
+
+gsap.to("#aboutImgDeco", {
+  opacity: 1,
+  x: 0,
+  y: 0,
+  duration: 1,
+  ease: "back.out(1.2)",
+  scrollTrigger: { trigger: "#aboutImg", start: "top 75%" }
+});
+
+gsap.to("#aboutImgTag", {
+  opacity: 1,
+  x: 0,
+  duration: 0.8,
+  ease: "power3.out",
+  scrollTrigger: { trigger: "#aboutImg", start: "top 70%" }
+});
+
+/* ═══════════════════════════════════
+   IMAGE 3D TILT
+═══════════════════════════════════ */
+const imgWrap = document.querySelector('.about-img-inner');
+if (imgWrap) {
+  imgWrap.addEventListener('mousemove', e => {
+    const rect = imgWrap.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width/2) / rect.width;
+    const y = (e.clientY - rect.top - rect.height/2) / rect.height;
+    gsap.to(imgWrap, {
+      rotateY: x * 12,
+      rotateX: -y * 8,
+      transformPerspective: 800,
+      duration: 0.4,
+      ease: "power2.out"
+    });
+  });
+  imgWrap.addEventListener('mouseleave', () => {
+    gsap.to(imgWrap, { rotateY: 0, rotateX: 0, duration: 0.8, ease: "elastic.out(1, 0.5)" });
+  });
+}
+
+/* ═══════════════════════════════════
+   MISSION STRIP — PINNED SCALE
+═══════════════════════════════════ */
+gsap.from("#missionQuote", {
+  y: "100%",
+  duration: 1.1,
+  ease: "expo.out",
+  scrollTrigger: { trigger: "#missionStrip", start: "top 75%" }
+});
+
+gsap.to("#missionAttr", {
+  opacity: 1,
+  duration: 0.8,
+  ease: "power2.out",
+  scrollTrigger: { trigger: "#missionStrip", start: "top 65%" }
+});
+
+gsap.to(".mission-strip-bg", {
+  scale: 1.5,
+  ease: "none",
+  scrollTrigger: { trigger: "#missionStrip", start: "top bottom", end: "bottom top", scrub: 1 }
+});
+
+/* ═══════════════════════════════════
+   IMPACT — 3D UNFOLD
+═══════════════════════════════════ */
+gsap.from("#impactTitle", {
+  y: "110%",
+  duration: 1,
+  ease: "expo.out",
+  scrollTrigger: { trigger: "#impactTitle", start: "top 85%" }
+});
+
+gsap.to(".impact-cell", {
+  opacity: 1,
+  y: 0,
+  rotateX: 0,
+  duration: 0.8,
+  stagger: { amount: 0.6, from: "start" },
+  ease: "back.out(1.2)",
+  scrollTrigger: { trigger: "#impactGrid", start: "top 75%", end: "bottom 20%" }
+});
+
+/* Impact cell 3D tilt on hover */
+document.querySelectorAll('.impact-cell').forEach(cell => {
+  cell.addEventListener('mousemove', e => {
+    const rect = cell.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width/2) / rect.width;
+    const y = (e.clientY - rect.top - rect.height/2) / rect.height;
+    gsap.to(cell, {
+      rotateY: x * 10,
+      rotateX: -y * 8,
+      scale: 1.02,
+      transformPerspective: 600,
+      duration: 0.3,
+      ease: "power2.out"
+    });
+  });
+  cell.addEventListener('mouseleave', () => {
+    gsap.to(cell, { rotateY: 0, rotateX: 0, scale: 1, duration: 0.6, ease: "elastic.out(1, 0.5)" });
+  });
+});
+
+/* ═══════════════════════════════════
+   DONATE SECTION
+═══════════════════════════════════ */
+gsap.from("#donateTitle", {
+  y: "110%",
+  duration: 1,
+  ease: "expo.out",
+  scrollTrigger: { trigger: "#donateTitle", start: "top 85%" }
+});
+
+gsap.to(".donate-card", {
+  opacity: 1,
+  y: 0,
+  duration: 0.8,
+  stagger: 0.12,
+  ease: "back.out(1.2)",
+  scrollTrigger: { trigger: "#donateGrid", start: "top 78%" }
+});
+
+/* Donate cards 3D tilt */
+document.querySelectorAll('.donate-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width/2) / rect.width;
+    const y = (e.clientY - rect.top - rect.height/2) / rect.height;
+    gsap.to(card, {
+      rotateY: x * 14,
+      rotateX: -y * 10,
+      scale: 1.04,
+      transformPerspective: 700,
+      duration: 0.35,
+      ease: "power2.out"
+    });
+  });
+  card.addEventListener('mouseleave', () => {
+    gsap.to(card, { rotateY: 0, rotateX: 0, scale: 1, duration: 0.7, ease: "elastic.out(1, 0.5)" });
+  });
+});
+
+/* ═══════════════════════════════════
+   STORIES SECTION
+═══════════════════════════════════ */
+gsap.from("#storiesTitle", {
+  y: "110%",
+  duration: 1,
+  ease: "expo.out",
+  scrollTrigger: { trigger: "#storiesTitle", start: "top 85%" }
+});
+
+// Alternating 3D entry
+document.querySelectorAll('.story-card').forEach((card, i) => {
+  gsap.to(card, {
+    opacity: 1,
+    x: 0,
+    rotateY: 0,
+    duration: 0.9,
+    ease: "back.out(1.2)",
+    scrollTrigger: { trigger: card, start: "top 80%" },
+    delay: i * 0.12
+  });
+  gsap.set(card, {
+    x: i % 2 === 0 ? -40 : 40,
+    rotateY: i % 2 === 0 ? -8 : 8
+  });
+});
+
+/* Story cards 3D tilt */
+document.querySelectorAll('.story-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width/2) / rect.width;
+    const y = (e.clientY - rect.top - rect.height/2) / rect.height;
+    gsap.to(card, {
+      rotateY: x * 10,
+      rotateX: -y * 6,
+      scale: 1.03,
+      transformPerspective: 700,
+      duration: 0.3,
+      ease: "power2.out"
+    });
+  });
+  card.addEventListener('mouseleave', () => {
+    gsap.to(card, { rotateY: 0, rotateX: 0, scale: 1, duration: 0.7, ease: "elastic.out(1, 0.5)" });
+  });
+});
+
+/* ═══════════════════════════════════
+   MAGNETIC BUTTONS
+═══════════════════════════════════ */
+document.querySelectorAll('.magnetic').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width/2;
+    const y = e.clientY - rect.top - rect.height/2;
+    gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.4, ease: "power2.out" });
+  });
+  btn.addEventListener('mouseleave', () => {
+    gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.5)" });
+  });
+});
+
+/* ═══════════════════════════════════
+   COUNTER ANIMATION
+═══════════════════════════════════ */
+document.querySelectorAll('[data-target]').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: "top 80%",
+    once: true,
+    onEnter: () => {
+      const target = +el.dataset.target;
+      gsap.to({ val: 0 }, {
+        val: target,
+        duration: 2.5,
+        ease: "power2.out",
+        onUpdate: function() {
+          const v = Math.floor(this.targets()[0].val);
+          if (target >= 100000) el.textContent = (v >= 120000 ? '1,20,000+' : v.toLocaleString('en-IN'));
+          else if (target >= 1000) el.textContent = (v >= target ? target.toLocaleString('en-IN') + '+' : v.toLocaleString('en-IN'));
+          else el.textContent = (v >= target ? target + '+' : v + '+');
+        }
+      });
+    }
+  });
+});
+
+/* ═══════════════════════════════════
+   FLOATING PETALS CANVAS
+═══════════════════════════════════ */
+const canvas = document.getElementById('petalsCanvas');
+const ctx = canvas.getContext('2d');
+let petals = [];
+
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Petal {
+  constructor() { this.reset(); this.y = Math.random() * canvas.height; }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = -20;
+    this.size = Math.random() * 7 + 2;
+    this.speedY = Math.random() * 1 + 0.2;
+    this.speedX = (Math.random() - 0.5) * 0.8;
+    this.opacity = Math.random() * 0.35 + 0.05;
+    this.rotation = Math.random() * Math.PI * 2;
+    this.rotSpeed = (Math.random() - 0.5) * 0.05;
+    this.color = Math.random() > 0.5 ? `rgba(192,57,43,` : `rgba(201,147,58,`;
+  }
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rotation);
+    ctx.globalAlpha = this.opacity;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+    ctx.fillStyle = this.color + this.opacity + ')';
+    ctx.fill();
+    ctx.restore();
+  }
+  update() {
+    this.y += this.speedY;
+    this.x += this.speedX + Math.sin(this.y * 0.018) * 0.4;
+    this.rotation += this.rotSpeed;
+    if (this.y > canvas.height + 20) this.reset();
+  }
+}
+
+for (let i = 0; i < 55; i++) petals.push(new Petal());
+
+(function animPetals() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  petals.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animPetals);
+})();
+
+/* ═══════════════════════════════════
+   RIPPLE EFFECT ON BUTTONS
+═══════════════════════════════════ */
+function createRipple(e, btn) {
+  const rect = btn.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  const size = Math.max(rect.width, rect.height) * 1.2;
+  ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 700);
+}
+
+/* ═══════════════════════════════════
+   STORY RISES TOGGLE
+═══════════════════════════════════ */
+function toggleRises(btn) {
+  const span = btn.querySelector('span');
+  const n = parseInt(span.textContent);
+  btn.classList.toggle('active');
+  const newN = btn.classList.contains('active') ? n + 1 : n - 1;
+  gsap.from(span, { y: btn.classList.contains('active') ? 10 : -10, opacity: 0, duration: 0.3, ease: "back.out(2)" });
+  span.textContent = newN;
+}
+
+/* ═══════════════════════════════════
+   THEME TOGGLE
+═══════════════════════════════════ */
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.querySelector('.theme-btn').textContent = document.body.classList.contains('light') ? '🌙' : '☀';
+  ScrollTrigger.refresh();
+}
+</script>
+</body>
+</html>
